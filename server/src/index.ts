@@ -5,6 +5,8 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth";
 import userRoutes from "./routes/user";
+import teamRoutes from "./routes/team";
+import inviteRoutes from "./routes/invite";
 import { connectDB } from "./config/db";
 
 const app = express();
@@ -15,6 +17,8 @@ connectDB();
 
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/team", teamRoutes);
+app.use("/api/invite", inviteRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server running");

@@ -55,86 +55,86 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0a15] flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-[#8683c3] border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-[#8683c3] font-black tracking-widest text-[10px] uppercase">Syncing Workspace...</p>
+          <p className="text-slate-600 font-bold tracking-widest text-xs uppercase">Loading Dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0a15] text-white flex font-sans selection:bg-[#8683c3]/30">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex font-sans selection:bg-[#8683c3]/20">
       
       {/* 1. Sidebar */}
-      <aside className="w-72 border-r border-white/5 bg-[#0d0a15] h-screen sticky top-0 flex flex-col p-8 z-30 overflow-hidden group">
-        <div className="absolute -top-24 -left-24 w-48 h-48 bg-[#8683c3]/10 blur-[100px] rounded-full pointer-events-none transition-all group-hover:bg-[#8683c3]/20"></div>
+      <aside className="w-72 border-r border-slate-200 bg-white h-screen sticky top-0 flex flex-col p-8 z-30 shadow-sm hidden lg:flex">
         
         <div className="flex items-center gap-4 mb-16 relative">
-          <div className="w-10 h-10 bg-gradient-to-br from-[#8683c3] to-[#6754a3] rounded-xl shadow-[0_0_20px_rgba(134,131,195,0.4)] flex items-center justify-center">
-             <div className="w-4 h-4 bg-white/20 rounded-sm"></div>
+          <div className="w-10 h-10 bg-gradient-to-br from-[#8683c3] to-[#6754a3] rounded-xl shadow-sm flex items-center justify-center">
+             <div className="w-4 h-4 bg-white/40 rounded-sm"></div>
           </div>
-          <span className="text-xl font-black tracking-tighter uppercase italic">TeamForge AI</span>
+          <span className="text-xl font-bold tracking-tight text-slate-900">TeamForge</span>
         </div>
 
-        <nav className="flex-1 space-y-3 relative">
-          <div className="text-[10px] font-black text-gray-600 uppercase tracking-[0.3em] mb-6 pl-2">Console</div>
+        <nav className="flex-1 space-y-2 relative">
+          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 pl-2">Platform</div>
           
-          <Link to="/dashboard" className="group flex items-center gap-4 bg-gradient-to-r from-[#8683c3]/20 to-transparent text-white px-6 py-4 rounded-2xl border border-[#8683c3]/30 shadow-[0_0_20px_rgba(134,131,195,0.1)] relative">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#8683c3] rounded-r-full shadow-[0_0_10px_#8683c3]"></div>
-            <svg className="w-5 h-5 text-[#8683c3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+          <Link to="/dashboard" className="group flex items-center gap-4 bg-[#8683c3]/10 text-[#8683c3] px-6 py-4 rounded-2xl border border-[#8683c3]/10 relative">
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#8683c3] rounded-r-full shadow-sm"></div>
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
             <span className="font-bold text-sm">Dashboard</span>
           </Link>
 
-          <Link to="/matches" className="group flex items-center gap-4 text-gray-500 hover:text-white px-6 py-4 rounded-2xl hover:bg-white/5 transition-all">
-            <svg className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-            <span className="font-bold text-sm">Find Matches</span>
+          <Link to="/explore" className="group flex items-center gap-4 text-slate-500 hover:text-[#8683c3] px-6 py-4 rounded-2xl hover:bg-[#8683c3]/5 transition-all">
+            <svg className="w-5 h-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <span className="font-bold text-sm">Explore Users</span>
           </Link>
 
-          <Link to="/profile" className="group flex items-center gap-4 text-gray-500 hover:text-white px-6 py-4 rounded-2xl hover:bg-white/5 transition-all">
-            <svg className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-            <span className="font-bold text-sm">Developer Specs</span>
+          <Link to="/teams" className="group flex items-center gap-4 text-slate-500 hover:text-[#8683c3] px-6 py-4 rounded-2xl hover:bg-[#8683c3]/5 transition-all">
+            <svg className="w-5 h-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <span className="font-bold text-sm">My Teams</span>
           </Link>
 
-          <a href="#" className="group flex items-center gap-4 text-gray-500 hover:text-white px-6 py-4 rounded-2xl hover:bg-white/5 transition-all">
-            <svg className="w-5 h-5 opacity-40 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
-            <span className="font-bold text-sm">Engine Config</span>
-          </a>
+          <Link to="/invites" className="group flex items-center gap-4 text-slate-500 hover:text-[#8683c3] px-6 py-4 rounded-2xl hover:bg-[#8683c3]/5 transition-all">
+            <svg className="w-5 h-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+            <span className="font-bold text-sm">My Invites</span>
+          </Link>
+
+          <Link to="/profile" className="group flex items-center gap-4 text-slate-500 hover:text-[#8683c3] px-6 py-4 rounded-2xl hover:bg-[#8683c3]/5 transition-all">
+            <svg className="w-5 h-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span className="font-bold text-sm">My Profile</span>
+          </Link>
         </nav>
 
-        <div className="pt-8 mt-auto border-t border-white/5">
+        <div className="pt-8 border-t border-slate-100 mt-auto">
           <button 
             onClick={handleLogout}
-            className="group flex items-center gap-4 text-red-400/80 hover:text-red-400 w-full px-6 py-4 rounded-2xl hover:bg-red-400/5 transition-all font-black text-xs uppercase tracking-widest"
+            className="group flex items-center gap-4 text-red-500/80 hover:text-red-500 w-full px-6 py-4 rounded-2xl hover:bg-red-500/5 transition-all font-bold text-xs uppercase tracking-widest"
           >
-            <svg className="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-            Terminate Session
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+            Logout
           </button>
         </div>
       </aside>
 
       {/* 2. Main Content */}
-      <main className="flex-1 min-h-screen relative flex flex-col bg-[#0d0a15] overflow-hidden">
-        
-        {/* Dynamic Glows */}
-        <div className="absolute top-[0%] right-[0%] w-[60%] h-[60%] bg-[#8683c3]/5 blur-[150px] rounded-full pointer-events-none z-0"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#6754a3]/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+      <main className="flex-1 min-h-screen relative flex flex-col bg-slate-50 overflow-hidden">
         
         {/* Top Header */}
-        <header className="h-24 border-b border-white/5 flex items-center justify-between px-12 relative z-20 bg-[#0d0a15]/50 backdrop-blur-xl sticky top-0">
-          <div className="flex items-center gap-6 bg-white/[0.03] rounded-2xl px-6 py-3 border border-white/5 w-[500px] group focus-within:border-[#8683c3]/30 transition-all">
-            <svg className="w-4 h-4 text-gray-600 group-focus-within:text-[#8683c3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-            <input type="text" placeholder="Scan team identifiers..." className="bg-transparent border-none outline-none text-sm text-gray-300 w-full placeholder-gray-700 font-medium" />
+        <header className="h-20 border-b border-slate-200 flex items-center justify-between px-12 relative z-20 bg-white/80 backdrop-blur-md sticky top-0">
+          <div className="flex items-center gap-4 bg-slate-100 rounded-2xl px-6 py-2 border border-slate-100 w-[400px] group focus-within:border-[#8683c3]/30 transition-all">
+            <svg className="w-4 h-4 text-slate-400 group-focus-within:text-[#8683c3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input type="text" placeholder="Search matches..." className="bg-transparent border-none outline-none text-sm text-slate-600 w-full placeholder-slate-400 font-medium" />
           </div>
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
              <div className="flex items-center gap-4">
                <div className="text-right">
-                 <div className="text-sm font-black text-white tracking-tight">{user?.name}</div>
-                 <div className="text-[10px] text-[#8683c3] font-black uppercase tracking-[0.2em] opacity-80">{user?.experienceLevel || 'Beginner'} Node</div>
+                 <div className="text-sm font-bold text-slate-900 tracking-tight">{user?.name}</div>
+                 <div className="text-[10px] text-[#8683c3] font-bold uppercase tracking-widest opacity-80">{user?.experienceLevel || 'Beginner'} Developer</div>
                </div>
-               <div className="w-12 h-12 rounded-2xl border border-[#8683c3]/30 bg-gradient-to-br from-[#8683c3]/20 to-transparent flex items-center justify-center font-black text-lg text-[#8683c3] shadow-[0_0_20px_rgba(134,131,195,0.2)]">
+               <div className="w-10 h-10 rounded-xl border border-slate-200 bg-[#8683c3]/5 flex items-center justify-center font-bold text-lg text-[#8683c3]">
                  {user?.name?.charAt(0)}
                </div>
              </div>
@@ -145,48 +145,40 @@ export default function Dashboard() {
         <div className="flex-1 overflow-y-auto p-12 relative z-10 scrollbar-hide">
           <div className="max-w-7xl mx-auto space-y-12">
             
-            {/* Header / Intro */}
-            <div className="space-y-2">
-               <h2 className="text-5xl font-black tracking-tighter text-white">Project Overview</h2>
-               <p className="text-gray-500 font-medium text-lg">Central hub for your current builds and match telemetry.</p>
-            </div>
-
-            {/* Stats Row - VIBRANT OVERHAUL */}
+            {/* Stats Row List */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="relative group overflow-hidden bg-gradient-to-br from-[#8683c3]/10 to-transparent border border-white/10 p-8 rounded-[3rem] transition-all hover:border-[#8683c3]/50 hover:shadow-[0_0_40px_rgba(134,131,195,0.1)]">
-                <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-[#8683c3]/10 blur-2xl rounded-full group-hover:bg-[#8683c3]/20 transition-all"></div>
+              <div className="bg-white border border-slate-200 p-8 rounded-3xl transition-all hover:shadow-md">
                 <div className="flex justify-between items-start mb-6">
-                  <div className="p-4 bg-white/5 rounded-2xl border border-white/5 text-[#8683c3]">
+                  <div className="p-3 bg-[#8683c3]/10 rounded-2xl text-[#8683c3]">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                   </div>
-                  <span className="text-[10px] font-black text-green-400 bg-green-400/10 px-3 py-1.5 rounded-xl border border-green-400/20 tracking-widest uppercase">Live Nodes</span>
+                  <span className="text-[10px] font-bold text-green-500 bg-green-50 px-3 py-1.5 rounded-xl tracking-widest uppercase border border-green-100">Live</span>
                 </div>
-                <div className="text-5xl font-black text-white mb-2 tracking-tighter">12</div>
-                <div className="text-gray-500 text-xs font-black uppercase tracking-widest">Active System Matches</div>
+                <div className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">12</div>
+                <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Active Matches</div>
               </div>
               
-              <div className="relative group overflow-hidden bg-gradient-to-br from-[#6754a3]/10 to-transparent border border-white/10 p-8 rounded-[3rem] transition-all hover:border-[#6754a3]/50 hover:shadow-[0_0_40px_rgba(103,84,163,0.1)]">
-                <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-[#6754a3]/10 blur-2xl rounded-full group-hover:bg-[#6754a3]/20 transition-all"></div>
+              <div className="bg-white border border-slate-200 p-8 rounded-3xl transition-all hover:shadow-md">
                 <div className="flex justify-between items-start mb-6">
-                  <div className="p-4 bg-white/5 rounded-2xl border border-white/5 text-[#8683c3]">
+                  <div className="p-3 bg-[#8683c3]/10 rounded-2xl text-[#8683c3]">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                   </div>
                 </div>
-                <div className="text-5xl font-black text-white mb-2 tracking-tighter">04</div>
-                <div className="text-gray-500 text-xs font-black uppercase tracking-widest">Engaged Team Clusters</div>
+                <div className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">04</div>
+                <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">My Teams</div>
               </div>
 
-              <div className="relative group overflow-hidden bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 p-8 rounded-[3rem] transition-all hover:border-white/20">
+              <div className="bg-white border border-slate-200 p-8 rounded-3xl transition-all hover:shadow-md">
                 <div className="flex justify-between items-start mb-6">
-                  <div className="p-4 bg-white/5 rounded-2xl border border-white/5 text-[#8683c3]">
+                  <div className="p-3 bg-[#8683c3]/10 rounded-2xl text-[#8683c3]">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                   </div>
                   <div className="flex gap-1">
-                     {[1,2,3,4,5].map(i => <div key={i} className={`w-1.5 h-6 rounded-full ${i <= 4 ? 'bg-[#8683c3]' : 'bg-white/10'}`}></div>)}
+                     {[1,2,3,4,5].map(i => <div key={i} className={`w-1.5 h-6 rounded-full ${i <= 4 ? 'bg-[#8683c3]' : 'bg-slate-100'}`}></div>)}
                   </div>
                 </div>
-                <div className="text-5xl font-black text-white mb-2 tracking-tighter">85%</div>
-                <div className="text-gray-500 text-xs font-black uppercase tracking-widest">Spec Core Integratiion</div>
+                <div className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">85%</div>
+                <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Profile Completion</div>
               </div>
             </div>
 
@@ -195,36 +187,33 @@ export default function Dashboard() {
               
               {/* Left Column: Feed */}
               <div className="lg:col-span-2 space-y-10">
-                <div className="bg-white/[0.02] border border-white/10 rounded-[3.5rem] p-12 overflow-hidden relative group">
-                   <div className="absolute top-0 right-0 w-64 h-64 bg-[#8683c3]/5 blur-[100px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                   
-                   <div className="flex justify-between items-end mb-12 relative z-10">
+                <div className="bg-white border border-slate-200 rounded-[3rem] p-10 shadow-sm relative overflow-hidden group">
+                   <div className="flex justify-between items-center mb-10 relative z-10">
                       <div>
-                        <div className="text-[10px] font-black text-[#8683c3] uppercase tracking-[0.3em] mb-3">Neural Feed</div>
-                        <h2 className="text-3xl font-black text-white tracking-tighter">Suggested Clusters</h2>
+                        <h2 className="text-2xl font-bold text-slate-800 tracking-tight">Recommended Teams</h2>
+                        <p className="text-slate-500 text-sm mt-1">Based on your programming skills.</p>
                       </div>
-                      <Link to="/matches" className="text-xs font-black text-[#8683c3] hover:text-[#6754a3] uppercase tracking-widest pb-1 border-b border-transparent hover:border-[#8683c3] transition-all">Scan All</Link>
+                      <Link to="/matches" className="text-xs font-bold text-[#8683c3] hover:underline uppercase tracking-widest">View All</Link>
                    </div>
 
-                   <div className="space-y-6 relative z-10">
+                   <div className="space-y-4 relative z-10">
                       {[1,2,3].map((i) => (
-                        <div key={i} className="flex items-center justify-between p-6 bg-white/[0.02] border border-white/5 rounded-[2.5rem] hover:bg-white/[0.05] hover:border-[#8683c3]/30 transition-all group/item cursor-pointer">
+                        <div key={i} className="flex items-center justify-between p-6 bg-slate-50 border border-slate-100 rounded-2xl hover:bg-white hover:shadow-sm transition-all group/item cursor-pointer">
                           <div className="flex items-center gap-6">
-                            <div className="w-16 h-16 rounded-[1.5rem] bg-[#0d0a15] border border-white/10 flex items-center justify-center relative overflow-hidden">
-                               <div className="absolute inset-0 bg-gradient-to-br from-[#8683c3]/20 to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity"></div>
+                            <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">
                                <svg className="w-6 h-6 text-[#8683c3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2H5a2 2 0 00-2 2v2"></path></svg>
                             </div>
                             <div>
-                              <div className="text-lg font-bold text-white mb-1 group-hover/item:text-[#8683c3] transition-colors">Vector Dynamics #{i+102}</div>
-                              <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
-                                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 3/4 Slots</span>
-                                <span className="w-1 h-1 bg-white/10 rounded-full"></span>
-                                <span>Level {i+2} Build</span>
+                              <div className="text-lg font-bold text-slate-800 mb-1 group-hover/item:text-[#8683c3] transition-colors">Project Alpha #{i+20}</div>
+                              <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-green-500"></span> 3/4 Members</span>
+                                <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
+                                <span>Intermediate Level</span>
                               </div>
                             </div>
                           </div>
-                          <button className="bg-white text-[#0d0a15] px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#8683c3] transition-all shadow-lg active:scale-95">
-                             Initiate Link
+                          <button className="bg-white border border-slate-200 text-[#8683c3] px-6 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-[#8683c3] hover:text-white transition-all">
+                             Join Team
                           </button>
                         </div>
                       ))}
@@ -232,47 +221,46 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Right Column: Mini-Spec */}
-              <div className="space-y-10">
-                <div className="bg-gradient-to-br from-[#8683c3] to-[#6754a3] p-10 rounded-[3.5rem] shadow-[0_20px_60px_rgba(134,131,195,0.25)] relative overflow-hidden group">
-                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl rounded-full translate-x-12 -translate-y-12"></div>
-                   <h3 className="text-2xl font-black text-[#0d0a15] mb-4 relative z-10 leading-tight">Optimization Required</h3>
-                   <p className="text-[#0d0a15]/70 text-sm font-bold mb-8 relative z-10">Your developer signature is currently at 85%. Finalize your CP ratings to maximize engine matching.</p>
+              {/* Right Column: Mini-Profile */}
+              <div className="space-y-8">
+                <div className="bg-gradient-to-br from-[#8683c3] to-[#7774b3] p-10 rounded-[3rem] shadow-lg shadow-[#8683c3]/20 relative overflow-hidden group">
+                   <h3 className="text-xl font-bold text-white mb-2 relative z-10">Improve Profile</h3>
+                   <p className="text-white/80 text-sm font-medium mb-8 relative z-10">Link your GitHub to increase your chances of finding a great match.</p>
                    
-                   <div className="h-1.5 bg-black/10 rounded-full overflow-hidden mb-10 relative z-10">
-                      <div className="bg-white h-full shadow-[0_0_15px_white]" style={{ width: '85%' }}></div>
+                   <div className="h-1.5 bg-white/20 rounded-full overflow-hidden mb-10 relative z-10">
+                      <div className="bg-white h-full" style={{ width: '85%' }}></div>
                    </div>
 
                    <Link 
                      to="/profile" 
-                     className="block w-full bg-[#0d0a15] text-white text-center py-5 rounded-[1.5rem] font-black text-xs uppercase tracking-widest hover:scale-[1.02] transition-all shadow-2xl"
+                     className="block w-full bg-white text-[#8683c3] text-center p-4 rounded-2xl font-bold text-sm tracking-tight hover:shadow-xl transition-all"
                    >
-                     Complete Specs
+                     Edit Profile
                    </Link>
                 </div>
 
-                <div className="bg-white/[0.02] border border-white/10 rounded-[3.5rem] p-10 space-y-8">
+                <div className="bg-white border border-slate-200 rounded-[3rem] p-10 space-y-8 shadow-sm">
                   <div className="flex items-center justify-between">
-                     <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#8683c3]">Expertise Core</h3>
-                     <Link to="/profile" className="text-[10px] font-black text-gray-600 hover:text-white transition-colors">EDIT</Link>
+                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">My Skills</h3>
+                     <Link to="/profile" className="text-[10px] font-bold text-[#8683c3] hover:underline">Edit</Link>
                   </div>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2">
                     {user?.skills && user.skills.length > 0 ? (
                       user.skills.map((skill, i) => (
-                        <span key={i} className="bg-white/5 border border-white/5 px-4 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-widest text-[#8683c3]">
+                        <span key={i} className="bg-slate-50 border border-slate-100 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest text-slate-600">
                           {skill}
                         </span>
                       ))
                     ) : (
-                      <span className="text-gray-600 font-bold italic text-sm">No data link active.</span>
+                      <span className="text-slate-400 font-bold italic text-sm">No skills added.</span>
                     )}
                   </div>
                   
                   {user?.github && (
-                    <div className="pt-8 border-t border-white/5 flex items-center justify-between">
-                       <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Connectors</span>
-                       <a href={user.github} target="_blank" rel="noreferrer" className="w-10 h-10 bg-white/5 rounded-xl border border-white/5 flex items-center justify-center hover:bg-[#8683c3]/20 hover:border-[#8683c3]/40 transition-all">
-                          <img src="https://www.svgrepo.com/show/512317/github-142.svg" className="w-5 h-5 invert opacity-50 transition-opacity group-hover:opacity-100" alt="GitHub" />
+                    <div className="pt-8 border-t border-slate-100 flex items-center justify-between">
+                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Connectors</span>
+                       <a href={user.github} target="_blank" rel="noreferrer" className="w-10 h-10 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-center hover:bg-[#8683c3]/10 hover:border-[#8683c3]/20 transition-all">
+                          <img src="https://www.svgrepo.com/show/512317/github-142.svg" className="w-5 h-5 opacity-60" alt="GitHub" />
                        </a>
                     </div>
                   )}

@@ -20,6 +20,18 @@ router.get('/profile', protect, async (req: AuthRequest, res: Response): Promise
   }
 });
 
+// @route   GET /api/user/all
+// @desc    Get all users except the current user
+// @access  Private
+router.get('/all', protect, async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const users = await User.find({ _id: { $ne: req.user?.userId } }).select('-password');
+    res.json(users);
+  } catch (error: any) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
 // @route   PUT /api/user/profile
 // @desc    Update user profile
 // @access  Private
