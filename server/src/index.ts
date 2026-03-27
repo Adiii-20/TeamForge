@@ -1,14 +1,20 @@
+import dotenv from "dotenv";
+dotenv.config();
+console.log("MONGO_URI:", process.env.MONGO_URI);
 import express from "express";
+import cors from "cors";
 import authRoutes from "./routes/auth";
+import userRoutes from "./routes/user";
 import { connectDB } from "./config/db";
 
-const app = express(); // ✅ create app FIRST
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-app.use(express.json()); // ✅ middleware
+connectDB();
 
-connectDB(); // ✅ connect DB
-
-app.use("/api/auth", authRoutes); // ✅ routes AFTER app created
+app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server running");
